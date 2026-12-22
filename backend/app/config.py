@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     categories_ttl_seconds: int = 90
     firestore_project_id: str = 'cinema-lab-local'
     firestore_mode: str = 'emulator'
+    scylla_contact_points: str = 'scylla1,scylla2,scylla3'
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
 
 settings = Settings()

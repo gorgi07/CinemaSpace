@@ -1,0 +1,37 @@
+{
+  "before": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address    Load     Tokens Owns Host ID                              Rack \nUN 172.23.0.5 41.50 MB 256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.8 38.27 MB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\nUN 172.23.0.9 42.04 MB 256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "before_all": {
+    "rf": {
+      "class": "org.apache.cassandra.locator.NetworkTopologyStrategy",
+      "datacenter1": "3"
+    },
+    "write": "ok",
+    "read": "ok"
+  },
+  "down": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address    Load     Tokens Owns Host ID                              Rack \nUN 172.23.0.5 41.50 MB 256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.8 38.27 MB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\nDN 172.23.0.9 42.04 MB 256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "down_all": {
+    "rf": {
+      "class": "org.apache.cassandra.locator.NetworkTopologyStrategy",
+      "datacenter1": "3"
+    },
+    "write": {
+      "error": "Unavailable",
+      "required": 3,
+      "alive": 2
+    },
+    "read": {
+      "error": "Unavailable",
+      "required": 3,
+      "alive": 2
+    }
+  },
+  "after": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address    Load     Tokens Owns Host ID                              Rack \nUN 172.23.0.5 78.43 MB 256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.8 82.05 MB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\nUN 172.23.0.9 42.04 MB 256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "after_all": {
+    "rf": {
+      "class": "org.apache.cassandra.locator.NetworkTopologyStrategy",
+      "datacenter1": "3"
+    },
+    "write": "ok",
+    "read": "ok"
+  }
+}

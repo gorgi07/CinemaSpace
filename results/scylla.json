@@ -1,0 +1,153 @@
+{
+  "started_at": "2026-12-17T13:56:41.582509+00:00",
+  "complete": true,
+  "keyspace": "cinema_lab_experiment",
+  "replication_factor": 3,
+  "ring_before": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address    Load      Tokens Owns Host ID                              Rack \nUN 172.23.0.2 392.92 KB 256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.7 392.15 KB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\nUN 172.23.0.8 365.85 KB 256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "healthy": {
+    "ONE": {
+      "run_id": "86edf1d29ec5454fa11a559c62918ad4",
+      "write_consistency": "ONE",
+      "read_consistency": "QUORUM",
+      "workers": 1,
+      "elapsed_seconds": 0.428203,
+      "write": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 233.534,
+        "mean_ms": 2.164,
+        "p95_ms": 3.096,
+        "errors": {}
+      },
+      "read": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 233.534,
+        "mean_ms": 2.002,
+        "p95_ms": 2.965,
+        "errors": {}
+      },
+      "read_after_ack_samples": 100,
+      "read_after_ack_misses": 0,
+      "visible_pairs_per_s": 233.534
+    },
+    "QUORUM": {
+      "run_id": "9578c501cd30457cbd2de709156767fa",
+      "write_consistency": "QUORUM",
+      "read_consistency": "QUORUM",
+      "workers": 1,
+      "elapsed_seconds": 0.45355,
+      "write": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 220.483,
+        "mean_ms": 2.345,
+        "p95_ms": 3.197,
+        "errors": {}
+      },
+      "read": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 220.483,
+        "mean_ms": 2.064,
+        "p95_ms": 3.039,
+        "errors": {}
+      },
+      "read_after_ack_samples": 100,
+      "read_after_ack_misses": 0,
+      "visible_pairs_per_s": 220.483
+    }
+  },
+  "ring_with_one_down": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address    Load      Tokens Owns Host ID                              Rack \nUN 172.23.0.2 502.10 KB 256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.7 392.15 KB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\nDN 172.23.0.8 365.85 KB 256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "degraded": {
+    "ONE": {
+      "run_id": "194fe0d2c44143008f6a67fe6182de76",
+      "write_consistency": "ONE",
+      "read_consistency": "QUORUM",
+      "workers": 1,
+      "elapsed_seconds": 0.572847,
+      "write": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 174.567,
+        "mean_ms": 2.912,
+        "p95_ms": 4.643,
+        "errors": {}
+      },
+      "read": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 174.567,
+        "mean_ms": 2.67,
+        "p95_ms": 4.865,
+        "errors": {}
+      },
+      "read_after_ack_samples": 100,
+      "read_after_ack_misses": 0,
+      "visible_pairs_per_s": 174.567
+    },
+    "QUORUM": {
+      "run_id": "63d3ee9c338345eaab1d9adc22871c7f",
+      "write_consistency": "QUORUM",
+      "read_consistency": "QUORUM",
+      "workers": 1,
+      "elapsed_seconds": 0.585869,
+      "write": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 170.687,
+        "mean_ms": 3.078,
+        "p95_ms": 3.844,
+        "errors": {}
+      },
+      "read": {
+        "attempts": 100,
+        "successes": 100,
+        "success_pct": 100.0,
+        "throughput_ops_per_s": 170.687,
+        "mean_ms": 2.635,
+        "p95_ms": 3.312,
+        "errors": {}
+      },
+      "read_after_ack_samples": 100,
+      "read_after_ack_misses": 0,
+      "visible_pairs_per_s": 170.687
+    }
+  },
+  "ring_after_recovery": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address     Load      Tokens Owns Host ID                              Rack \nUN 172.23.0.11 ?         256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\nUN 172.23.0.2  502.10 KB 256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.7  500.91 KB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "load": {
+    "run_id": "b83f06ba76e14ca7bf7564d955ac6e93",
+    "write_consistency": "ONE",
+    "read_consistency": "QUORUM",
+    "workers": 16,
+    "elapsed_seconds": 1.380024,
+    "write": {
+      "attempts": 1000,
+      "successes": 1000,
+      "success_pct": 100.0,
+      "throughput_ops_per_s": 724.625,
+      "mean_ms": 11.164,
+      "p95_ms": 17.866,
+      "errors": {}
+    },
+    "read": {
+      "attempts": 1000,
+      "successes": 1000,
+      "success_pct": 100.0,
+      "throughput_ops_per_s": 724.625,
+      "mean_ms": 10.499,
+      "p95_ms": 17.46,
+      "errors": {}
+    },
+    "read_after_ack_samples": 1000,
+    "read_after_ack_misses": 0,
+    "visible_pairs_per_s": 724.625
+  }
+}

@@ -9,7 +9,7 @@ export default function Shell({children}:{children:React.ReactNode}){
  const [user,setUser]=useState<User|null>(null);const [menu,setMenu]=useState(false);const path=usePathname();
  useEffect(()=>setUser(getUser()),[path]);
  const links=[{href:'/',label:'Обзор',icon:LayoutDashboard},{href:'/movies',label:'Афиша и сеансы',icon:Film},{href:'/bookings',label:'Мои билеты',icon:Ticket},{href:'/notifications',label:'Уведомления',icon:Bell}];
- const admin=[{href:'/admin',label:'Обзор системы',icon:LayoutDashboard},{href:'/admin/movies',label:'Фильмы',icon:Film},{href:'/admin/sessions',label:'Сеансы и залы',icon:CalendarDays},{href:'/admin/notifications',label:'Рассылки',icon:Send},{href:'/admin/lab',label:'Redis Lab',icon:FlaskConical},{href:'/admin/firestore',label:'Firestore Lab',icon:FlaskConical}];
+ const admin=[{href:'/admin',label:'Обзор системы',icon:LayoutDashboard},{href:'/admin/movies',label:'Фильмы',icon:Film},{href:'/admin/sessions',label:'Сеансы и залы',icon:CalendarDays},{href:'/admin/notifications',label:'Рассылки',icon:Send},{href:'/admin/lab',label:'Redis Lab',icon:FlaskConical},{href:'/admin/firestore',label:'Firestore Lab',icon:FlaskConical},{href:'/admin/scylla',label:'ScyllaDB Lab',icon:FlaskConical}];
  const auth=path==='/login'||path==='/register';
  if(auth) return <main className="auth-layout">{children}</main>;
  return <div className="layout">

@@ -1,0 +1,1102 @@
+{
+  "started_at": "2026-12-19T15:01:39.940337+00:00",
+  "nodes": [
+    "scylla1",
+    "scylla2",
+    "scylla3"
+  ],
+  "table": "cinema_gc_demo.probe_58d3cac1375b",
+  "gc_grace_seconds": 60,
+  "consistency": "ALL",
+  "complete": true,
+  "ring": "Datacenter: datacenter1\n=======================\nStatus=Up/Down\n|/ State=Normal/Leaving/Joining/Moving\n-- Address    Load      Tokens Owns Host ID                              Rack \nUN 172.23.0.5 92.62 MB  256    ?    75892e15-1b9b-486a-836f-403eb93e232f rack1\nUN 172.23.0.8 100.30 MB 256    ?    74e3be28-e729-425d-9775-2f500c77053f rack1\nUN 172.23.0.9 99.82 MB  256    ?    bc9b4d29-cfb3-4960-8367-67126e487185 rack1\n\nNote: Non-system keyspaces don't have the same replication settings, effective ownership information is meaningless\n",
+  "replication": "Consistency level set to ALL.\n\n replication\n---------------------------------------------------------------------------------------\n {'class': 'org.apache.cassandra.locator.NetworkTopologyStrategy', 'datacenter1': '3'}\n\n(1 rows)\n",
+  "schema": "Consistency level set to ALL.\n\nCREATE TABLE cinema_gc_demo.probe_58d3cac1375b (\n    bucket int,\n    n int,\n    payload text,\n    PRIMARY KEY (bucket, n)\n) WITH CLUSTERING ORDER BY (n ASC)\n    AND bloom_filter_fp_chance = 0.01\n    AND caching = {'keys': 'ALL', 'rows_per_partition': 'ALL'}\n    AND comment = ''\n    AND compaction = {'class': 'SizeTieredCompactionStrategy', 'enabled': 'false'}\n    AND compression = {'sstable_compression': 'org.apache.cassandra.io.compress.LZ4Compressor'}\n    AND crc_check_chance = 1.0\n    AND default_time_to_live = 0\n    AND gc_grace_seconds = 60\n    AND max_index_interval = 2048\n    AND memtable_flush_period_in_ms = 0\n    AND min_index_interval = 128\n    AND speculative_retry = '99.0PERCENTILE';\n\n",
+  "disable_autocompaction": {
+    "scylla1": "",
+    "scylla2": "",
+    "scylla3": ""
+  },
+  "before": {
+    "logical": "Consistency level set to ALL.\n\n bucket | n | payload\n--------+---+-----------\n      1 | 1 | remove_me\n      1 | 2 |   keep_me\n\n(2 rows)\n",
+    "logical_rows": [
+      [
+        1,
+        "remove_me"
+      ],
+      [
+        2,
+        "keep_me"
+      ]
+    ],
+    "replicas": {
+      "scylla1": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 0,
+          "tombstone_row_ids": [],
+          "physical_live_payloads": [
+            "keep_me",
+            "remove_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15qy_2bl9c242t9166h59x9-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505701801
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505701801,
+                        "value": "remove_me"
+                      }
+                    }
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla2": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 0,
+          "tombstone_row_ids": [],
+          "physical_live_payloads": [
+            "keep_me",
+            "remove_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15qy_2c0ow2c4649t0n3p87-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505701801
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505701801,
+                        "value": "remove_me"
+                      }
+                    }
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla3": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 0,
+          "tombstone_row_ids": [],
+          "physical_live_payloads": [
+            "keep_me",
+            "remove_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15qy_2ay402m0i02k2pugey-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505701801
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505701801,
+                        "value": "remove_me"
+                      }
+                    }
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "delete_time_utc": "2026-12-19T15:01:48.418361+00:00",
+  "deleted": {
+    "logical": "Consistency level set to ALL.\n\n bucket | n | payload\n--------+---+---------\n      1 | 2 | keep_me\n\n(1 rows)\n",
+    "logical_rows": [
+      [
+        2,
+        "keep_me"
+      ]
+    ],
+    "replicas": {
+      "scylla1": {
+        "summary": {
+          "sstables": 2,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me",
+            "remove_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15qy_2bl9c242t9166h59x9-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505701801
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505701801,
+                        "value": "remove_me"
+                      }
+                    }
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r1_4fogg242t9166h59x9-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla2": {
+        "summary": {
+          "sstables": 2,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me",
+            "remove_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15qy_2c0ow2c4649t0n3p87-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505701801
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505701801,
+                        "value": "remove_me"
+                      }
+                    }
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r1_4gbls2c4649t0n3p87-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla3": {
+        "summary": {
+          "sstables": 2,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me",
+            "remove_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15qy_2ay402m0i02k2pugey-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505701801
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505701801,
+                        "value": "remove_me"
+                      }
+                    }
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r1_4gyr42m0i02k2pugey-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seconds_since_delete_started": 3.27
+  },
+  "early_compaction_completed_seconds": 5.561,
+  "compacted_before_grace": {
+    "logical": "Consistency level set to ALL.\n\n bucket | n | payload\n--------+---+---------\n      1 | 2 | keep_me\n\n(1 rows)\n",
+    "logical_rows": [
+      [
+        2,
+        "keep_me"
+      ]
+    ],
+    "replicas": {
+      "scylla1": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r5_3r142242t9166h59x9-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla2": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r5_2yqlc2c4649t0n3p87-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla3": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r5_2pb342m0i02k2pugey-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seconds_since_delete_started": 6.572
+  },
+  "wait_seconds": 56.125,
+  "grace_elapsed_without_compaction": {
+    "logical": "Consistency level set to ALL.\n\n bucket | n | payload\n--------+---+---------\n      1 | 2 | keep_me\n\n(1 rows)\n",
+    "logical_rows": [
+      [
+        2,
+        "keep_me"
+      ]
+    ],
+    "replicas": {
+      "scylla1": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r5_3r142242t9166h59x9-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla2": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r5_2yqlc2c4649t0n3p87-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla3": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 1,
+          "tombstone_row_ids": [
+            "1"
+          ],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "1",
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15r5_2pb342m0i02k2pugey-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000001",
+                      "value": "1"
+                    },
+                    "tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "shadowable_tombstone": {
+                      "timestamp": 1797692509025884,
+                      "deletion_time": "2026-12-19 15:01:49z"
+                    },
+                    "columns": {}
+                  },
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seconds_since_delete_started": 64.254
+  },
+  "late_compaction_completed_seconds": 65.419,
+  "compacted_after_grace": {
+    "logical": "Consistency level set to ALL.\n\n bucket | n | payload\n--------+---+---------\n      1 | 2 | keep_me\n\n(1 rows)\n",
+    "logical_rows": [
+      [
+        2,
+        "keep_me"
+      ]
+    ],
+    "replicas": {
+      "scylla1": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 0,
+          "tombstone_row_ids": [],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15st_2o0sg242t9166h59x9-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla2": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 0,
+          "tombstone_row_ids": [],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15st_2o0sg2c4649t0n3p87-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scylla3": {
+        "summary": {
+          "sstables": 1,
+          "row_tombstones": 0,
+          "tombstone_row_ids": [],
+          "physical_live_payloads": [
+            "keep_me"
+          ],
+          "physical_row_ids": [
+            "2"
+          ]
+        },
+        "physical": {
+          "sstables": {
+            "/var/lib/scylla/data/cinema_gc_demo/probe_58d3cac1375b-18d355d0fbbd11f18af736c8142cea7d/me-3h6h_15st_2pisw2m0i02k2pugey-big-Data.db": [
+              {
+                "key": {
+                  "token": "-4069959284402364209",
+                  "raw": "000400000001",
+                  "value": "1"
+                },
+                "clustering_elements": [
+                  {
+                    "type": "clustering-row",
+                    "key": {
+                      "raw": "000400000002",
+                      "value": "2"
+                    },
+                    "marker": {
+                      "timestamp": 1797692505704502
+                    },
+                    "columns": {
+                      "payload": {
+                        "is_live": true,
+                        "type": "regular",
+                        "timestamp": 1797692505704502,
+                        "value": "keep_me"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seconds_since_delete_started": 66.978
+  },
+  "finished_at": "2026-12-19T15:02:58.330827+00:00"
+}

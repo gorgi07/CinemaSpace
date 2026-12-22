@@ -2,7 +2,9 @@ import asyncio
 import json
 import time
 import secrets
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
+from app.events import ScyllaEventStore
+from app.journal import deliver, publish, router as journal_router
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 from fastapi import FastAPI, Depends, HTTPException, Request, Query
@@ -18,6 +20,7 @@ from app.security import hash_password, verify_password, make_token, current_use
 from app.redis_store import primary, replica, connect_redis, close_redis
 from app.lock import RedisLock
 from app.notifications import dispatch
+from app.schedule import check_duration_change, check_screening
 from app.firestore_store import NotificationStore
 from functools import partial
 
@@ -73,11 +76,20 @@ async def lifespan(app:FastAPI):
             if settings.firestore_mode == 'cloud' or attempt == 19:
                 raise
             await asyncio.sleep(2)
-    yield
-    await close_redis(app)
-    await engine.dispose()
+    app.state.events = ScyllaEventStore(settings.scylla_contact_points.split(","))
+    worker = asyncio.create_task(deliver(app.state.primary, app.state.events))
+    try:
+        yield
+    finally:
+        worker.cancel()
+        with suppress(asyncio.CancelledError):
+            await worker
+        await asyncio.to_thread(app.state.events.close)
+        await close_redis(app)
+        await engine.dispose()
 
-app=FastAPI(title='Cinema Platform API',version='2.0.0',lifespan=lifespan)
+app=FastAPI(title='Cinema Platform API',version='3.0.0',lifespan=lifespan)
+app.include_router(journal_router)
 app.add_middleware(CORSMiddleware,allow_origins=[x.strip() for x in settings.cors_origins.split(',')],allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
 
 class RegisterBody(BaseModel):
@@ -227,6 +239,7 @@ async def confirm(screening_id:int,body:ConfirmBody,request:Request,user:User=De
         await r.eval("if redis.call('GET',KEYS[1]) == ARGV[1] then return redis.call('DEL',KEYS[1]) else return 0 end",1,key,raw)
     finally:
         await lock.release()
+    await publish(r, 'booking.confirm', user.id, booking.id)
     await dispatch(db,r,user,'booking','Бронирование подтверждено',f'Место {code} на сеанс №{screening_id} успешно забронировано. Номер брони: {booking.id}.',store=request.app.state.notifications)
     return {'id':booking.id,'screening_id':screening_id,'seat_code':code,'status':'confirmed'}
 
@@ -242,6 +255,7 @@ async def cancel_booking(booking_id:int,request:Request,user:User=Depends(curren
     if booking.status!='confirmed': raise HTTPException(409,'Бронирование уже отменено')
     booking.status='cancelled'
     await db.commit()
+    await publish(primary(request), 'booking.cancel', booking.user_id, booking.id)
     await dispatch(db,primary(request),user,'booking','Бронирование отменено',f'Бронирование №{booking_id} отменено.',store=request.app.state.notifications)
     return {'status':'cancelled'}
 
@@ -287,7 +301,9 @@ async def read_notification(note_id:str,request:Request,user:User=Depends(curren
     note=await fs(request,'get',note_id)
     if not note or note['user_id']!=user.id: raise HTTPException(404,'Уведомление не найдено')
     if not note['read']:
-        await fs(request,'modify',note_id,changes={'read_at': datetime.now(timezone.utc)},stage={'type':'read','description':'Клиент прочитал уведомление'})
+        updated = await fs(request,'modify',note_id,changes={'read_at': datetime.now(timezone.utc)},stage={'type':'read','description':'Клиент прочитал уведомление'})
+        if not updated: raise HTTPException(404,'Уведомление не найдено')
+        await publish(primary(request), 'notification.read', user.id, note_id)
         await invalidate(primary(request),user.id)
     return {'ok':True}
 
@@ -307,8 +323,10 @@ async def admin_create_movie(body:MovieBody,_:User=Depends(admin_user),db:AsyncS
 
 @app.patch('/admin/movies/{movie_id}')
 async def admin_update_movie(movie_id:int,body:MovieBody,_:User=Depends(admin_user),db:AsyncSession=Depends(get_db)):
-    movie=await db.get(Movie,movie_id)
+    movie=await db.get(Movie,movie_id,with_for_update=True,populate_existing=True)
     if not movie: raise HTTPException(404,'Фильм не найден')
+    if body.duration_min > movie.duration_min:
+        await check_duration_change(db, movie.id, body.duration_min)
     for k,v in body.model_dump().items(): setattr(movie,k,v)
     await db.commit();return movie_view(movie)
 
@@ -322,7 +340,9 @@ async def admin_hall(body:HallBody,_:User=Depends(admin_user),db:AsyncSession=De
 
 @app.post('/admin/screenings',status_code=201)
 async def admin_screening(body:SessionBody,_:User=Depends(admin_user),db:AsyncSession=Depends(get_db)):
-    if not await db.get(Movie,body.movie_id) or not await db.get(Hall,body.hall_id): raise HTTPException(400,'Фильм или зал не найден')
+    if body.start_at.tzinfo is None:
+        body.start_at = body.start_at.replace(tzinfo=timezone.utc)
+    await check_screening(db, body.movie_id, body.hall_id, body.start_at)
     s=Screening(**body.model_dump());db.add(s);await db.commit();await db.refresh(s);return {'id':s.id}
 
 @app.get('/admin/templates')
@@ -400,6 +420,8 @@ async def admin_retry_notification(note_id:str,request:Request,_:User=Depends(ad
         result='failed'
     obj=await fs(request,'modify',note_id,changes={'status':result,'email_status':result},
                  stage={'type':'email_delivery','status':result,'description':'Результат повторной попытки SMTP'})
+    await publish(primary(request), 'notification.retry', claimed['user_id'], note_id,
+                  'success' if result == 'sent' else 'failure')
     await invalidate(primary(request),claimed['user_id'])
     return obj
 

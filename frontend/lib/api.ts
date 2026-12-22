@@ -20,5 +20,5 @@ export async function api<T=any>(path:string, options:RequestInit={}):Promise<T>
  return data as T;
 }
 export const post=<T=any>(url:string,body:unknown)=>api<T>(url,{method:'POST',body:JSON.stringify(body)});
-export function money(cents:number){return (cents/100).toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₽'}
+export function money(cents:number){return (cents/100).toLocaleString('ru-RU',{minimumFractionDigits:cents%100===0?0:2,maximumFractionDigits:2})+' ₽'}
 export function date(x:string){return new Date(x).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}
