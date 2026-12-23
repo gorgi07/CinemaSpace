@@ -1,10 +1,10 @@
-# Исследование ScyllaDB · Вариант 2205
+# ScyllaDB в CinemaSpace · репликация, нагрузка и удаление данных
 
-17 декабря 2026 года. Docker Desktop, три контейнера ScyllaDB 6.2.3 на одном компьютере, один дата-центр datacenter1, RF=3. Все цифры ниже взяты из [основного прогона](results/benchmark.json). [Пробный прогон](results/scylla.json) сохранён отдельно. Условия запуска, схема и обоснование ключей приведены в [README](README.md).
+17 декабря 2026 года. Docker Desktop, три контейнера ScyllaDB 6.2.3 на одном компьютере, один дата-центр datacenter1, RF=3. Все цифры ниже взяты из [основного прогона](results/benchmark.json). [Пробный прогон](results/scylla.json) сохранён отдельно. См. [запуск стенда](README.md) и [схему журнала](docs/events.md).
 
 ## Как повторить
 
-Выполнять на работающем стенде по очереди из каталога cinema_platform. Первый скрипт временно останавливает scylla3 и запускает его снова в блоке finally. Для нового прогона можно выбрать другой путь вывода. Второй скрипт перезапишет results/tombstones.json.
+Выполнять на работающем стенде по очереди из корня репозитория. Первый скрипт временно останавливает scylla3 и запускает его снова в блоке finally. Для нового прогона можно выбрать другой путь вывода. Второй скрипт перезапишет results/tombstones.json.
 
 ```powershell
 python scripts/run_experiments.py --consistency-operations 500 --load-operations 5000 --workers 16 --output results/repeat.json

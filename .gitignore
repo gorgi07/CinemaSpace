@@ -1,11 +1,12 @@
 .env
+.env.*
+!.env.example
+secrets/
+.venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 node_modules/
 .next/
-.pytest_cache/
+*.tsbuildinfo
 *.log
-
-secrets/*.json
-.env
-.venv/
